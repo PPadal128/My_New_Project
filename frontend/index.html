@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roshine Runner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="portal-bar">
+      <span id="portalWelcome">Player Portal</span>
+      <button id="logoutBtn" class="mini-button" type="button">Logout</button>
+    </div>
+
+    <main class="game-shell">
+      <section class="title-panel" aria-label="Game intro">
+        <p class="eyebrow">Canvas Runner MVP</p>
+        <h1>Roshine Runner</h1>
+        <p class="hint">Your account is connected. Start a run and watch your personal analytics update live on the same screen.</p>
+
+        <form id="playerForm" class="player-form hero-form">
+          <label for="playerName">Player name</label>
+          <input id="playerName" name="playerName" type="text" maxlength="30" placeholder="e.g. Prem" autocomplete="name" required readonly />
+          <label for="playerAge">Age / group <span>(optional)</span></label>
+          <input id="playerAge" name="playerAge" type="text" maxlength="20" placeholder="e.g. 18 or Grade 10" readonly />
+          <div class="hero-actions">
+            <button id="playBtn" class="primary-button" type="submit">Start Game</button>
+            <a id="viewDashboardBtn" class="ghost-link" href="player-dashboard.html">View Dashboard</a>
+          </div>
+        </form>
+
+        <div class="hero-stats" aria-label="Game highlights">
+          <span>3 lanes</span>
+          <span>Live MongoDB events</span>
+          <span>User leaderboard</span>
+        </div>
+      </section>
+
+      <section class="game-card" aria-label="Game area">
+        <div id="hud" class="hud">
+          <span id="score">Score: 0</span>
+          <span id="coins">Coins: 0</span>
+          <span id="distance">Distance: 0m</span>
+        </div>
+
+        <div id="rewardHud" class="reward-hud">Rewards: none</div>
+
+        <div class="game-controls">
+          <button id="pauseResumeBtn" class="mini-button" type="button" disabled>Pause</button>
+          <button id="cancelRunBtn" class="mini-button danger-button" type="button" disabled>Cancel</button>
+          <button id="exitBtn" class="mini-button" type="button">Exit</button>
+        </div>
+
+        <canvas id="gameCanvas" width="400" height="700" aria-label="Roshine Runner game canvas"></canvas>
+
+        <div id="startOverlay" class="overlay start-coach">
+          <p class="eyebrow">Ready when you are</p>
+          <h2>Start from the left panel</h2>
+          <p>Controls: Arrow keys / A D, Space to jump, S to slide. On mobile, swipe.</p>
+        </div>
+
+        <div id="gameOverModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+          <h2 id="gameOverTitle">Game Over</h2>
+          <p id="finalStats">Score: 0 | Coins: 0</p>
+          <div id="postRunReport" class="post-run-report"></div>
+          <div class="button-row">
+            <button id="reviveBtn" class="secondary-button">Revive</button>
+            <button id="restartBtn" class="primary-button">Restart</button>
+          </div>
+        </div>
+      </section>
+
+      <aside id="liveDashboard" class="live-dashboard" aria-label="Live game dashboard">
+        <div class="dashboard-topline">
+          <div>
+            <p class="eyebrow">Live Player Dashboard</p>
+            <h2 id="dashboardPlayerTitle">Current Player</h2>
+          </div>
+          <button id="refreshPanelBtn" class="mini-button" type="button">Refresh</button>
+        </div>
+
+        <div class="player-status-card">
+          <div class="live-pill"><span></span><b id="liveStatusText">Waiting</b></div>
+          <div id="activeUserLabel" class="active-user">No player selected yet.</div>
+          <div id="playerMeta" class="player-meta">
+            <span>Age Group: -</span>
+            <span>Session: -</span>
+            <span>Last Updated: -</span>
+          </div>
+        </div>
+
+        <div id="panelCards" class="panel-cards six-cards">
+          <article><span>Runs Played</span><strong>0</strong></article>
+          <article><span>Best Score</span><strong>0</strong></article>
+          <article><span>Coins</span><strong>0</strong></article>
+          <article><span>Revives</span><strong>0</strong></article>
+          <article><span>Avg Score</span><strong>0</strong></article>
+          <article><span>Best Distance</span><strong>0</strong></article>
+        </div>
+
+        <section class="panel-section current-run-section">
+          <h3>Current Run Snapshot</h3>
+          <div id="currentRunGrid" class="snapshot-grid">
+            <article><span>Score</span><strong>0</strong></article>
+            <article><span>Coins</span><strong>0</strong></article>
+            <article><span>Time</span><strong>0s</strong></article>
+            <article><span>Lane</span><strong>Center</strong></article>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h3>Performance Insights</h3>
+          <div id="panelInsights" class="insight-list">
+            <p>Start a run to generate smart insights.</p>
+          </div>
+        </section>
+
+        <section class="panel-section analytics-lab-section">
+          <h3>Analytics Lab</h3>
+          <div id="analyticsLab" class="analytics-lab">
+            <p>Complete a few runs to unlock trend analysis.</p>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h3>Leaderboard</h3>
+          <div id="panelLeaderboard" class="panel-leaderboard">
+            <p>Play once to create user data.</p>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h3>Action Summary</h3>
+          <div id="panelEvents" class="event-list grouped-events">
+            <p>Readable action stats will appear after playing.</p>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h3>Recent Runs</h3>
+          <div id="recentRuns" class="recent-runs">
+            <p>No completed runs yet.</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/tracker.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/collision.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/obstacles.js"></script>
+    <script src="js/coins.js"></script>
+    <script src="js/rewards.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

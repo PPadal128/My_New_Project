@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Dashboard | Roshine Runner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="dashboard-page-body">
+    <div class="portal-bar">
+      <span id="dashboardWelcome">My Player Dashboard</span>
+      <div class="portal-actions">
+        <a class="mini-link" href="index.html">Back to Game</a>
+        <button id="refreshDashboardBtn" class="mini-button" type="button">Refresh</button>
+        <button id="logoutBtn" class="mini-button" type="button">Logout</button>
+      </div>
+    </div>
+
+    <main class="player-dashboard-page">
+      <header class="player-dashboard-hero">
+        <div>
+          <p class="eyebrow">Personal Analytics</p>
+          <h1 id="playerTitle">Player Dashboard</h1>
+          <p id="playerSubtitle" class="hint">Loading your sessions, playstyle, rewards, and performance history.</p>
+        </div>
+        <div id="playerProfileCard" class="profile-card">
+          <span>Status</span>
+          <strong>Loading</strong>
+          <p>Fetching your dashboard.</p>
+        </div>
+      </header>
+
+      <section id="dashboardCards" class="dashboard-card-grid" aria-label="Player summary cards"></section>
+
+      <section class="dashboard-two-column">
+        <article class="dashboard-panel wide-panel">
+          <div class="section-heading">
+            <h2>Performance Trends</h2>
+            <span>Score, distance, survival, coins</span>
+          </div>
+          <div id="trendCharts" class="trend-grid"></div>
+        </article>
+
+        <article class="dashboard-panel">
+          <div class="section-heading">
+            <h2>Playstyle</h2>
+            <span>Behavior classification</span>
+          </div>
+          <div id="playstylePanel"></div>
+        </article>
+      </section>
+
+      <section class="dashboard-two-column">
+        <article class="dashboard-panel">
+          <div class="section-heading">
+            <h2>Engagement Pie</h2>
+            <span>Actions and rewards</span>
+          </div>
+          <div id="engagementPanel"></div>
+        </article>
+
+        <article class="dashboard-panel">
+          <div class="section-heading">
+            <h2>Failure + Rewards</h2>
+            <span>Crash, outcome, reward breakdown</span>
+          </div>
+          <div id="distributionPanel"></div>
+        </article>
+      </section>
+
+      <section class="dashboard-two-column">
+        <article class="dashboard-panel">
+          <div class="section-heading">
+            <h2>Predictive ML Cards</h2>
+            <span>Next-run prediction</span>
+          </div>
+          <div id="predictionPanel" class="prediction-grid"></div>
+        </article>
+
+        <article class="dashboard-panel">
+          <div class="section-heading">
+            <h2>Descriptive Analytics</h2>
+            <span>Median, variance, averages</span>
+          </div>
+          <div id="descriptivePanel" class="lab-score-grid"></div>
+        </article>
+      </section>
+
+      <section class="dashboard-two-column">
+        <article class="dashboard-panel">
+          <div class="section-heading">
+            <h2>Survival Histogram</h2>
+            <span>Session duration distribution</span>
+          </div>
+          <div id="survivalHistogramPanel"></div>
+        </article>
+
+        <article class="dashboard-panel">
+          <div class="section-heading">
+            <h2>Correlation Heatmap</h2>
+            <span>Score, coins, distance, rewards, duration</span>
+          </div>
+          <div id="correlationPanel"></div>
+        </article>
+      </section>
+
+      <section class="dashboard-two-column">
+        <article class="dashboard-panel">
+          <div class="section-heading">
+            <h2>Insights</h2>
+            <span>What the system learned</span>
+          </div>
+          <div id="insightsPanel" class="insight-list"></div>
+        </article>
+
+        <article class="dashboard-panel">
+          <div class="section-heading">
+            <h2>Developer Recommendation</h2>
+            <span>Balancing feedback loop</span>
+          </div>
+          <div id="recommendationPanel" class="recommendation-card"></div>
+        </article>
+      </section>
+
+      <section class="dashboard-panel">
+        <div class="section-heading">
+          <h2>Session History</h2>
+          <span>Every recent run for this user</span>
+        </div>
+        <div class="table-wrap">
+          <table class="session-table">
+            <thead>
+              <tr>
+                <th>Run</th>
+                <th>Status</th>
+                <th>Score</th>
+                <th>Distance</th>
+                <th>Coins</th>
+                <th>Rewards</th>
+                <th>Duration</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="sessionHistoryBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="dashboard-panel">
+        <div class="section-heading">
+          <h2>Leaderboard Context</h2>
+          <span>Your position among players</span>
+        </div>
+        <div id="leaderboardPanel" class="leaderboard-grid"></div>
+      </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/player-dashboard.js"></script>
+  </body>
+</html>

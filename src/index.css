@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: #20130b;
+  background:
+    radial-gradient(circle at 14% 16%, rgba(255, 191, 71, 0.42), transparent 25rem),
+    radial-gradient(circle at 78% 10%, rgba(51, 199, 154, 0.28), transparent 24rem),
+    linear-gradient(135deg, #f9ddb0 0%, #f0a97f 58%, #df7659 100%);
+}
+canvas { touch-action: none; }
+.card {
+  @apply rounded-[28px] border-[5px] border-ink bg-white/60 shadow-chunky backdrop-blur-xl;
+}
+.metric-card {
+  @apply rounded-2xl border-2 border-ink/15 bg-white/55 p-4;
+}
+.metric-label {
+  @apply font-body text-[11px] font-black uppercase tracking-widest text-river;
+}
+.metric-value {
+  @apply mt-1 block font-body text-2xl font-black text-ink;
+}
+.btn {
+  @apply rounded-full px-5 py-3 font-body text-sm font-black text-white shadow-[0_7px_0_rgba(32,19,11,.2)] transition hover:-translate-y-0.5 hover:scale-[1.03];
+}
+.btn-primary { @apply bg-ember; }
+.btn-secondary { @apply bg-river; }
+.btn-danger { @apply bg-[#9a2f1d]; }
+.btn:disabled { @apply cursor-not-allowed opacity-50 hover:translate-y-0 hover:scale-100; }
